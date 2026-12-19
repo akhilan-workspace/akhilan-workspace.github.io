@@ -183,7 +183,10 @@ tr:last-child td{border-bottom:0}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .code{font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
 .gr{display:inline-grid;place-items:center;min-width:32px;height:26px;padding:0 6px;border-radius:6px;font:600 13px Sora,sans-serif;background:var(--alt)}
-.gr.S{background:var(--teal);color:#fff}.gr.A{background:color-mix(in srgb,var(--teal) 25%,var(--card));color:var(--ink)}
+.gr.S{background:var(--teal);color:#fff}
+tr.top td{background:color-mix(in srgb,var(--teal) 9%,var(--card));font-weight:600}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tx .sum .gr{min-width:24px;height:22px;margin-right:4px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:28px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
 .box h3{font-size:18px;margin-bottom:12px}
@@ -194,7 +197,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 </style>
 <section id="academics" class="band alt"><div class="wrap">
   <h2>Academics &amp; tools</h2>
-  <p class="lede">Courses by semester at IIT Madras, and the tools I use to build.</p>
+  <p class="lede">Courses by semester at IIT Madras, with the ones where I earned an S grade highlighted, and the tools I use to build.</p>
   <div class="tabs" id="tabs" role="tablist" aria-label="Semester"></div>
   <div class="tx" id="tx" role="tabpanel"></div>
   <div class="cols">
@@ -247,44 +250,44 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1p
 <script>
 {
 /* ---------- settings you may edit ---------- */
-const SHOW_GRADES = true;   // set to false to list courses without grades
-/* Courses: semester, code, name, credits, grade (P = pass/fail course) */
-const COURSES = `1|MD1002|Hierarchical Structure of the Human Body|9|C
-1|MD2002|Introduction to Anatomy|9|B
-1|GN1101|Life Skills 1|4|P
-1|MD1003|Mathematical Foundations for Medical Scientists|9|B
-1|MD1001|Mechanics for Medical Scientists|9|A
-1|ID1300K|Recreation Course: Spoken Tamil|2|P
-1|MD2001|Software Skills for Medical Scientists|12|B
+const CGPA = '8.86 / 10 (through semester 5)';
+/* Courses: semester, code, name, credits, S if the grade was S (other grades are not shown) */
+const COURSES = `1|MD1002|Hierarchical Structure of the Human Body|9|
+1|MD2002|Introduction to Anatomy|9|
+1|GN1101|Life Skills 1|4|
+1|MD1003|Mathematical Foundations for Medical Scientists|9|
+1|MD1001|Mechanics for Medical Scientists|9|
+1|ID1300K|Recreation Course: Spoken Tamil|2|
+1|MD2001|Software Skills for Medical Scientists|12|
 2|MD2004|Electrical Circuits and Bioelectricity|11|S
 2|MD2003|Fluid Mechanics for Physiology|9|S
-2|ED4571|Introduction to Chinese Language|9|A
-2|GN1102|Life Skills 2|2|P
-2|MD1005|Mathematical Modelling in Physiology and Medicine|9|B
-2|MD1004|Medical Biochemistry|9|A
+2|ED4571|Introduction to Chinese Language|9|
+2|GN1102|Life Skills 2|2|
+2|MD1005|Mathematical Modelling in Physiology and Medicine|9|
+2|MD1004|Medical Biochemistry|9|
 2|MD2005|Medical Microbiology, Immunology and Pathology|12|S
-2|ID1300M|Recreation Course: Web and Mobile App Development|2|P
-3|PH5820|Classical Physics|9|D
-3|MD2008|Introduction to Biomedical Signal Processing|9|A
-3|MD2006|Medical Genetics|9|A
-3|MD2007|Physics of Medical Imaging|9|B
+2|ID1300M|Recreation Course: Web and Mobile App Development|2|
+3|PH5820|Classical Physics|9|
+3|MD2008|Introduction to Biomedical Signal Processing|9|
+3|MD2006|Medical Genetics|9|
+3|MD2007|Physics of Medical Imaging|9|
 3|MD3001|Quantitative Human Physiology|9|S
-3|MD2009|Statistics for Clinical Research|9|A
-3|AM5340|Stochastic Processes in Mechanics|9|A
+3|MD2009|Statistics for Clinical Research|9|
+3|AM5340|Stochastic Processes in Mechanics|9|
 4|MD5005|Cardiovascular & Respiratory Mechanics & Hemodynamics|15|S
-4|BT5240|Computational Systems Biology|12|B
+4|BT5240|Computational Systems Biology|12|
 4|MD3005|Introduction to Reproductive System|6|S
 4|MD4001|Pharmacokinetics and Pharmacodynamics|12|S
-4|MD3004|Physiology of the Sensory System: Vision, Smell, Taste and Hearing|11|A
-4|PH5825|Quantum Physics|9|D
+4|MD3004|Physiology of the Sensory System: Vision, Smell, Taste and Hearing|11|
+4|PH5825|Quantum Physics|9|
 5|MD5001|AI in Medicine|9|S
-5|PH5500|Dynamical Systems|9|C
+5|PH5500|Dynamical Systems|9|
 5|MD5027|Epigenetic Therapeutics and Translational Medicine|9|S
 5|GN6106|Happiness, Habits and Success|9|S
 5|MD4002|Introduction to Endocrinology|6|S
-5|MD4003|Introduction to Surgery and Surgical Devices|9|A
-5|MD5028|Materials in Medicine & Medical Devices|9|A
-5|MD5007|Orthopaedic Biomechanics|12|A`;
+5|MD4003|Introduction to Surgery and Surgical Devices|9|
+5|MD5028|Materials in Medicine & Medical Devices|9|
+5|MD5007|Orthopaedic Biomechanics|12|`;
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -328,20 +331,18 @@ function setFilter(f,ch){
 filt.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setFilter(b.dataset.f)});
 
 /* ---------- transcript ---------- */
-const GP={S:10,A:9,B:8,C:7,D:6,E:4};
 const rows=COURSES.trim().split('\n').map(l=>{const[s,c,n,cr,g]=l.split('|');return{s:+s,c,n,cr:+cr,g:g.trim()}});
 const sems=[...new Set(rows.map(r=>r.s))];
-const gpa=list=>{let c=0,p=0;for(const r of list)if(r.g in GP){c+=r.cr;p+=r.cr*GP[r.g]}return c?p/c:0};
 const last=sems[sems.length-1];
-document.getElementById('cgpa').textContent=SHOW_GRADES?`${gpa(rows).toFixed(2)} / 10 (through semester ${last})`:'—';
+document.getElementById('cgpa').textContent=CGPA;
 const tabs=document.getElementById('tabs'),tx=document.getElementById('tx');
 tabs.innerHTML=sems.map(s=>`<button role="tab" id="tab${s}" data-s="${s}" aria-selected="${s===last}">Semester ${s}</button>`).join('');
 function showSem(s){
   tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.s===s));
   tx.setAttribute('aria-labelledby','tab'+s);
-  const r=rows.filter(x=>x.s===s),cr=r.reduce((a,x)=>a+x.cr,0);
-  tx.innerHTML=`<div class="sum"><span><b>Semester ${s}</b> · ${r.length} courses · ${cr} credits</span>${SHOW_GRADES?`<span>Semester GPA <b>${gpa(r).toFixed(2)}</b></span>`:''}</div>
-  <table><thead><tr><th class="hide-s">Code</th><th>Course</th><th class="n">Credits</th>${SHOW_GRADES?'<th class="n">Grade</th>':''}</tr></thead><tbody>${r.map(x=>`<tr><td class="code hide-s">${esc(x.c)}</td><td>${esc(x.n)}</td><td class="n">${x.cr}</td>${SHOW_GRADES?`<td class="n"><span class="gr ${esc(x.g)}" title="${x.g==='P'?'Pass':''}">${esc(x.g)}</span></td>`:''}</tr>`).join('')}</tbody></table>`;
+  const r=rows.filter(x=>x.s===s),cr=r.reduce((a,x)=>a+x.cr,0),ns=r.filter(x=>x.g==='S').length;
+  tx.innerHTML=`<div class="sum"><span><b>Semester ${s}</b> · ${r.length} courses · ${cr} credits</span>${ns?`<span><span class="gr S">S</span> grade in ${ns} course${ns>1?'s':''}</span>`:''}</div>
+  <table><thead><tr><th class="hide-s">Code</th><th>Course</th><th class="n">Credits</th><th class="n"><span class="sr">Grade</span></th></tr></thead><tbody>${r.map(x=>`<tr${x.g==='S'?' class="top"':''}><td class="code hide-s">${esc(x.c)}</td><td>${esc(x.n)}</td><td class="n">${x.cr}</td><td class="n">${x.g==='S'?'<span class="gr S" title="S grade">S</span>':''}</td></tr>`).join('')}</tbody></table>`;
 }
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showSem(+b.dataset.s)});
 tabs.addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const i=sems.indexOf(+document.activeElement.dataset.s),n=sems[(i+(e.key==='ArrowRight'?1:sems.length-1))%sems.length];showSem(n);document.getElementById('tab'+n).focus()});
