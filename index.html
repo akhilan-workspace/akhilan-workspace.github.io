@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Akhilan S K — Medical Science and Technology student at IIT Madras building biomedical signal-processing, wearable sensing and computational health tools.">
+<meta name="theme-color" content="#0f1216">
+<title>Akhilan S K</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, precise, a young researcher's lab notebook
+   IDEA: a bedside patient monitor — every project is a signal from the body
+   PICTURE: a live, sweeping monitor (ECG, EHG, bowel sounds, pupil) you can poke at
+   COLOUR and TYPE: white / deep ink, heart-red accent, monitor-teal support; Sora + Inter
+   LAYOUT: sticky nav, hero with monitor, filterable project cards, semester transcript, contact band */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1216);--alt:light-dark(#f3f5f7,#161a20);--ink:light-dark(#11161c,#e9edf1);--mute:light-dark(#55606c,#9aa6b2);--line:light-dark(#dfe4e9,#262c34);--red:light-dark(#d62839,#ff5a67);--teal:light-dark(#0b7a75,#3fd1c6);--card:light-dark(#ffffff,#141920)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
+a{color:inherit}button{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.lede{color:var(--mute);max-width:62ch;margin:0 0 28px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a href="#main" style="position:absolute;left:-999px" onfocus="this.style.left='8px'">Skip to content</a>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:8px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.mono{font:700 18px Sora,sans-serif;text-decoration:none;width:40px;height:40px;display:grid;place-items:center;border-radius:10px;background:var(--ink);color:var(--bg);transition:transform .12s}
+.mono.beat{transform:scale(1.12)}
+nav ul{display:flex;gap:2px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
+nav ul a{display:block;padding:10px 12px;text-decoration:none;font-weight:500;font-size:15px;color:var(--mute);border-radius:8px}
+nav ul a:hover{color:var(--ink);background:var(--alt)}
+</style>
+<nav aria-label="Main"><div class="wrap">
+  <a class="mono" id="mono" href="#top" aria-label="Back to top">A</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#academics">Academics</a></li>
+    <li><a href="#beyond">Beyond the lab</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</div></nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px);letter-spacing:-.02em}
+.hero .tag{font-size:clamp(17px,1.6vw,20px);color:var(--mute);margin:18px 0 26px;max-width:46ch}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.pill{font-size:14px;padding:6px 12px;border-radius:999px;background:var(--alt);border:1px solid var(--line)}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--line)}
+.btn.p{background:var(--red);color:#fff;border-color:var(--red)}
+.mon{background:#0b0f13;border-radius:18px;padding:14px 16px 12px;box-shadow:0 30px 60px -30px rgba(0,0,0,.5);border:1px solid #1d252e;color:#cfe3e1;margin:0}
+.mon .hd{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#7f8f9c;margin-bottom:4px}
+.live{color:#3fd1c6}.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#3fd1c6;margin-right:6px;animation:bl 1.4s infinite}
+@keyframes bl{50%{opacity:.25}}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 104px;align-items:center;width:100%;background:none;border:0;border-top:1px solid #18212a;padding:4px 0;text-align:left;cursor:pointer;border-radius:0;transition:background .2s}
+.row:hover,.row.on{background:#121a22}
+.row canvas{width:100%;height:56px;display:block}
+.rd{text-align:right;font-size:12.5px;line-height:1.25;color:#8ea0ad;padding-right:4px}
+.rd b{display:block;font:600 15px Sora,sans-serif}
+.rd output{display:block;font:600 19px Sora,sans-serif;color:#e9f3f2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid #18212a;padding-top:10px;margin-top:4px}
+.ctl button{min-height:36px;padding:0 12px;border-radius:8px;border:1px solid #26313b;background:#111820;color:#d7e4e3;font-size:13.5px;cursor:pointer}
+.ctl button:hover{border-color:#3fd1c6}
+.ctl button[aria-pressed=true]{background:#3fd1c6;color:#06222e;border-color:#3fd1c6}
+.ctl label{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#9fb0bc;margin-right:auto}
+.ctl input{accent-color:#ff5a67;width:110px}
+.cap{font-size:14px;color:#a9b8c3;margin-top:10px;min-height:42px}
+.cap a{color:#3fd1c6;font-weight:600;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+@media(max-width:420px){.row{grid-template-columns:minmax(0,1fr) 84px}.rd output{font-size:16px}}
+</style>
+<header id="top" class="band"><div class="wrap hero">
+  <div>
+    <h1>Akhilan S K</h1>
+    <p class="tag">Medical Science and Technology at IIT Madras. I build tools that turn the body's signals — heartbeats, uterine activity, gut sounds, the eye — into measurements clinicians can use.</p>
+    <div class="pills">
+      <span class="pill">Biomedical signal processing</span>
+      <span class="pill">Wearable sensing</span>
+      <span class="pill">Computational health</span>
+    </div>
+    <div class="cta">
+      <a class="btn p" href="#work">See my work</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+  </div>
+  <figure class="mon" aria-label="Live simulated patient monitor with four signals, one per research thread">
+    <div class="hd"><span>Research threads · simulated signals</span><span class="live">Live</span></div>
+    <button class="row" data-k="heart"><canvas></canvas><div class="rd"><b style="color:#ff5a67">Heart</b><output id="v-heart">72 bpm</output></div></button>
+    <button class="row" data-k="uterus"><canvas></canvas><div class="rd"><b style="color:#3fd1c6">Uterus · EHG</b><output id="v-uterus">Resting</output></div></button>
+    <button class="row" data-k="gut"><canvas></canvas><div class="rd"><b style="color:#f5c451">Gut sounds</b><output id="v-gut">— /min</output></div></button>
+    <button class="row" data-k="eye"><canvas></canvas><div class="rd"><b style="color:#9fb4ff">Pupil</b><output id="v-eye">5.5 mm</output></div></button>
+    <div class="ctl">
+      <label>Heart rate <input id="bpm" type="range" min="40" max="160" value="72" aria-label="Heart rate in beats per minute"></label>
+      <button data-a="contract">Contraction</button>
+      <button data-a="meal">Eat a meal</button>
+      <button data-a="light">Shine light</button>
+      <button data-a="sound" aria-pressed="false">Sound</button>
+      <button data-a="pause" aria-pressed="false">Pause</button>
+    </div>
+    <p class="cap" id="cap" aria-live="polite">Tap a signal to see the projects behind it, or try the buttons.</p>
+  </figure>
+</div></header>
+
+<main id="main">
+
+<style>
+.alt{background:var(--alt)}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.facts{display:grid;gap:14px;margin:0}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.facts dt{font-size:13px;color:var(--mute)}
+.facts dd{margin:2px 0 0;font-weight:600}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+</style>
+<section id="about" class="band alt"><div class="wrap two">
+  <div>
+    <h2>About</h2>
+    <p>I'm a B.S. student in Medical Science and Technology at IIT Madras (class of 2028), interning at IITM Pravartak, where I work across biomedical engineering projects.</p>
+    <p>Most of what I build starts from a simple question: what can we measure about a patient with a sensor, a phone camera or a microphone — cheaply, and in an Indian clinical setting? That has led me to wearable EHG for preterm labour, phone-video tools for capillary refill and pupil response, and machine learning on heart and bowel sounds.</p>
+    <p>From 2025 to 2026 I served as Class Representative for my batch and mentored juniors through the institute's Saathi and Life Skills programmes.</p>
+  </div>
+  <dl class="facts">
+    <div><dt>Degree</dt><dd>B.S. Medical Science and Technology, IIT Madras · 2024–2028</dd></div>
+    <div><dt>CGPA</dt><dd id="cgpa">8.84 / 10</dd></div>
+    <div><dt>Internship</dt><dd>IITM Pravartak — biomedical engineering projects</dd></div>
+    <div><dt>Schooling</dt><dd>Sri Chaitanya Techno School</dd></div>
+  </dl>
+</div></section>
+
+<style>
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.filt button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14.5px;font-weight:500}
+.filt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grp{margin-top:36px}
+.grp[hidden]{display:none}
+.grp h3{font-size:22px;margin-bottom:6px}
+.grp>p{color:var(--mute);margin:0 0 18px;max-width:62ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px;transition:transform .2s,border-color .2s,opacity .25s}
+.card:hover{transform:translateY(-3px);border-color:var(--teal)}
+.card.dim{opacity:.28}
+.card.hit{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.card .k{font-size:13px;color:var(--teal);font-weight:600}
+.card h4{font:600 18px/1.25 Sora,sans-serif;margin:0}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.card a{margin-top:auto;font-weight:600;font-size:15px;color:var(--red);text-decoration:none}
+.card a:hover{text-decoration:underline}
+.ic{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;background:var(--alt)}
+.ic svg{width:24px;height:24px;stroke:var(--teal);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<section id="work" class="band"><div class="wrap">
+  <h2>Work</h2>
+  <p class="lede">Research, devices and software, grouped by the kind of problem they tackle.</p>
+  <div class="filt" id="filt" role="group" aria-label="Filter projects"></div>
+  <div id="groups"></div>
+</div></section>
+
+<style>
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500}
+.tabs button[aria-selected=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.tx{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.tx .sum{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
+.tx .sum b{color:var(--ink);font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:11px 18px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mute);font-weight:500}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.code{font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+.gr{display:inline-grid;place-items:center;min-width:32px;height:26px;padding:0 6px;border-radius:6px;font:600 13px Sora,sans-serif;background:var(--alt)}
+.gr.S{background:var(--teal);color:#fff}.gr.A{background:color-mix(in srgb,var(--teal) 25%,var(--card));color:var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:28px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.box h3{font-size:18px;margin-bottom:12px}
+.box ul{margin:0;padding-left:18px}.box li{margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:14px;padding:5px 11px;border-radius:8px;background:var(--alt);border:1px solid var(--line)}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:9px 10px}.hide-s{display:none}}
+</style>
+<section id="academics" class="band alt"><div class="wrap">
+  <h2>Academics &amp; tools</h2>
+  <p class="lede">Courses by semester at IIT Madras, and the tools I use to build.</p>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Semester"></div>
+  <div class="tx" id="tx" role="tabpanel"></div>
+  <div class="cols">
+    <div class="box"><h3>Programming</h3><div class="chips"><span class="chip">Python</span><span class="chip">R</span><span class="chip">MATLAB</span><span class="chip">SQL</span><span class="chip">Web &amp; mobile apps</span></div>
+      <h3 style="margin-top:20px">Methods</h3><div class="chips"><span class="chip">Signal processing</span><span class="chip">Deep learning (CNN, BiLSTM)</span><span class="chip">Audio ML</span><span class="chip">Protein language models</span><span class="chip">Metabolic modelling (iMAT)</span><span class="chip">Bioinformatics</span><span class="chip">Multi-objective optimisation</span><span class="chip">Stochastic modelling</span></div></div>
+    <div class="box"><h3>Course presentations</h3><ul>
+      <li><b>Forced van der Pol oscillator</b>: dynamics, simulations and report (PH5500)</li>
+      <li><b>Epigenetic clocks</b>: causal clocks and reprogramming papers from Nature, Cell and Nature Aging (MD5027)</li>
+      <li><b>Fetoscopic laser surgery for TTTS</b> (MD4003)</li></ul></div>
+    <div class="box"><h3>Languages</h3><div class="chips"><span class="chip">English</span><span class="chip">Tamil</span><span class="chip">Chinese (introductory course)</span></div></div>
+  </div>
+</div></section>
+
+<section id="beyond" class="band"><div class="wrap">
+  <h2>Beyond the lab</h2>
+  <p class="lede">Leading, teaching and building outside coursework.</p>
+  <div class="cols" style="margin-top:0">
+    <div class="box"><h3>Class Representative</h3><p style="margin:0;color:var(--mute)">CR for my batch in Medical Science and Technology, 2025–26.</p></div>
+    <div class="box"><h3>Mentoring</h3><p style="margin:0;color:var(--mute)">Saathi Mentor and Life Skills Mentor at IIT Madras, 2025–26.</p></div>
+    <div class="box"><h3>Shaastra</h3><p style="margin:0;color:var(--mute)">Volunteer for the BioGen event at Shaastra, IIT Madras' technical festival, 2024–25.</p></div>
+    <div class="box"><h3>Teaching outreach</h3><p style="margin:0;color:var(--mute)">Mathematics teaching outreach with J-PAL.</p></div>
+    <div class="box"><h3>Building something</h3><p style="margin:0;color:var(--mute)">Exploring a haptics and hardware startup with a friend.</p></div>
+  </div>
+</div></section>
+
+<style>
+.contact{background:var(--ink);color:var(--bg)}
+.contact .lede{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+.links a{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:12px;border:1px solid color-mix(in srgb,var(--bg) 30%,transparent);text-decoration:none;font-weight:600}
+.links a:hover{background:color-mix(in srgb,var(--bg) 12%,transparent)}
+.links small{font-weight:400;opacity:.75}
+footer{padding:24px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+</style>
+<section id="contact" class="band contact"><div class="wrap">
+  <h2>Contact</h2>
+  <p class="lede">Open to research collaborations, internships and conversations about clinical problems worth measuring.</p>
+  <div class="links">
+    <a href="mailto:md24b001@smail.iitm.ac.in">Email <small>md24b001@smail.iitm.ac.in</small></a>
+    <a href="https://github.com/akhilan-workspace">GitHub <small>akhilan-workspace</small></a>
+    <!-- Add your LinkedIn and CV here, e.g.
+    <a href="https://www.linkedin.com/in/your-handle">LinkedIn</a>
+    <a href="cv.pdf">CV (PDF)</a> -->
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">© 2026 Akhilan S K · IIT Madras · Monitor signals are simulated for illustration.</div></footer>
+
+<script>
+{
+/* ---------- settings you may edit ---------- */
+const SHOW_GRADES = true;   // set to false to list courses without grades
+/* Courses: semester, code, name, credits, grade (P = pass/fail course) */
+const COURSES = `1|MD1002|Hierarchical Structure of the Human Body|9|C
+1|MD2002|Introduction to Anatomy|9|B
+1|GN1101|Life Skills 1|4|P
+1|MD1003|Mathematical Foundations for Medical Scientists|9|B
+1|MD1001|Mechanics for Medical Scientists|9|A
+1|ID1300K|Recreation Course: Spoken Tamil|2|P
+1|MD2001|Software Skills for Medical Scientists|12|B
+2|MD2004|Electrical Circuits and Bioelectricity|11|S
+2|MD2003|Fluid Mechanics for Physiology|9|S
+2|ED4571|Introduction to Chinese Language|9|A
+2|GN1102|Life Skills 2|2|P
+2|MD1005|Mathematical Modelling in Physiology and Medicine|9|B
+2|MD1004|Medical Biochemistry|9|A
+2|MD2005|Medical Microbiology, Immunology and Pathology|12|S
+2|ID1300M|Recreation Course: Web and Mobile App Development|2|P
+3|PH5820|Classical Physics|9|D
+3|MD2008|Introduction to Biomedical Signal Processing|9|A
+3|MD2006|Medical Genetics|9|A
+3|MD2007|Physics of Medical Imaging|9|B
+3|MD3001|Quantitative Human Physiology|9|S
+3|MD2009|Statistics for Clinical Research|9|A
+3|AM5340|Stochastic Processes in Mechanics|9|A
+4|MD5005|Cardiovascular & Respiratory Mechanics & Hemodynamics|15|S
+4|BT5240|Computational Systems Biology|12|B
+4|MD3005|Introduction to Reproductive System|6|S
+4|MD4001|Pharmacokinetics and Pharmacodynamics|12|S
+4|MD3004|Physiology of the Sensory System: Vision, Smell, Taste and Hearing|11|A
+4|PH5825|Quantum Physics|9|D
+5|MD5001|AI in Medicine|9|S
+5|PH5500|Dynamical Systems|9|C
+5|MD5027|Epigenetic Therapeutics and Translational Medicine|9|S
+5|GN6106|Happiness, Habits and Success|9|S
+5|MD4002|Introduction to Endocrinology|6|A
+5|MD4003|Introduction to Surgery and Surgical Devices|9|A
+5|MD5028|Materials in Medicine & Medical Devices|9|A
+5|MD5007|Orthopaedic Biomechanics|12|A`;
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- projects ---------- */
+const I={wave:'<path d="M2 12h4l2-6 4 12 2-6h8"/>',belly:'<circle cx="12" cy="12" r="8"/><path d="M8 12c1-2 3-2 4 0s3 2 4 0"/>',cam:'<rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',chart:'<path d="M3 20h18M6 16l4-5 4 3 5-7"/>',flask:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/>',bot:'<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01"/>',walk:'<circle cx="13" cy="4" r="2"/><path d="M10 21l2-6 3 3v3M9 11l3-3 3 3 3 1"/>'};
+const G=[
+ {g:'body',t:'Wearables & body signals',d:'Sensing physiological signals and making sense of them.',c:[
+  {i:'belly',ch:'uterus',k:'Wearable · Team project',h:'PreSense',p:'A wearable electrohysterography (EHG) monitor concept for early detection of preterm labour. I produced the end-to-end system analysis and the component-level bill of materials.'},
+  {i:'wave',ch:'heart',k:'Machine learning',h:'Heart sound anomaly detection',p:'Classifying abnormal heart sounds from phonocardiogram recordings.'},
+  {i:'wave',ch:'heart',k:'Signal processing',h:'3D VCG reconstruction',p:'Reconstructing the three-dimensional vectorcardiogram from ECG leads.'},
+  {i:'walk',k:'Clinical analysis',h:'Gait analysis for normal pressure hydrocephalus',p:'Quantifying gait changes as markers in NPH.'}]},
+ {g:'phone',t:'Measuring with a phone',d:'Low-cost bedside measurements from a camera, microphone or reaction test, in development.',c:[
+  {i:'cam',ch:'heart',k:'Device · In development',h:'CapScope',p:'Measures capillary refill time from video, replacing a subjective press-and-watch test with a number.'},
+  {i:'eye',ch:'eye',k:'Computer vision',h:'PupilTrace',p:'Measures the pupillary light reflex from video.'},
+  {i:'cam',k:'Photogrammetry',h:'WoundScan',p:'3D wound measurement using phone photogrammetry.'},
+  {i:'wave',k:'Audio analysis',h:'DDKScope',p:'Measures speech-motor (diadochokinetic) rate from audio.'},
+  {i:'chart',k:'Neurology',h:'NerveSpeed',p:'Estimates nerve conduction from reaction-time measurements.'},
+  {i:'eye',k:'Device concept',h:'Vein finder',p:'A vein-visualisation concept for neonates and elderly patients, where IV access is hardest.'}]},
+ {g:'ai',t:'Computational health & AI',d:'Models, platforms and learning systems for health questions.',c:[
+  {i:'wave',ch:'gut',k:'Course project · MD5001',h:'Automated bowel-sound detection',p:'A leakage-controlled comparison of classical, deep and pretrained audio models for detecting bowel sounds in abdominal recordings.',a:'https://github.com/akhilan-workspace/bowel-sound-ai',l:'View code'},
+  {i:'chart',k:'Health systems · with CMC Vellore',h:'Project Kuppam',p:'Evaluating a regional healthcare ecosystem in collaboration with CMC Vellore.'},
+  {i:'chart',k:'Operations research',h:'Stochastic healthcare planning platform',p:'Planning healthcare resources under uncertainty.'},
+  {i:'chart',k:'Modelling',h:'Epidemic spread modelling',p:'Simulating how infections move through a population.'},
+  {i:'bot',k:'Spatial display',h:'Medi-Bot',p:'A 3D virtual nurse on the Sony Spatial Reality Display.'},
+  {i:'chart',k:'Optimisation',h:'Suture optimizer',p:'A web app that segments a wound from a photo, models local skin tension and proposes stress-minimising suture placement.'},
+  {i:'chart',k:'Deep learning',h:'Multi-digit recognition',p:'Reading digit sequences with a CNN + BiLSTM + CTC pipeline.'}]},
+ {g:'lab',t:'Hands-on lab builds',d:'Physical models and materials, built at the bench.',c:[
+  {i:'flask',k:'Materials',h:'Breath-responsive photonic CNC film',p:'A cellulose-nanocrystal film with glycerol that changes colour with humidity from breath, made from my own lab protocol.'},
+  {i:'flask',ch:'heart',k:'Flow phantom · Team',h:'Arterial stenosis flow model',p:'Simulating a narrowed artery with a custom glass tube and water flow.'}]}
+];
+const F=[['all','All'],['body','Body signals'],['phone','Phone tools'],['ai','AI & computation'],['lab','Lab builds']];
+const filt=document.getElementById('filt'),groups=document.getElementById('groups');
+filt.innerHTML=F.map(([k,l])=>`<button data-f="${k}" aria-pressed="${k==='all'}">${esc(l)}</button>`).join('');
+groups.innerHTML=G.map(g=>`<div class="grp" data-g="${g.g}"><h3>${esc(g.t)}</h3><p>${esc(g.d)}</p><div class="cards">${g.c.map(c=>`<article class="card" data-ch="${c.ch||''}"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${I[c.i]}</svg></div><div class="k">${esc(c.k)}</div><h4>${esc(c.h)}</h4><p>${esc(c.p)}</p>${c.a?`<a href="${esc(c.a)}">${esc(c.l)} →</a>`:''}</article>`).join('')}</div></div>`).join('');
+function setFilter(f,ch){
+  filt.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
+  groups.querySelectorAll('.grp').forEach(g=>{g.hidden=!(f==='all'||g.dataset.g===f)});
+  groups.querySelectorAll('.card').forEach(c=>{c.classList.toggle('dim',!!ch&&c.dataset.ch!==ch);c.classList.toggle('hit',!!ch&&c.dataset.ch===ch)});
+}
+filt.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setFilter(b.dataset.f)});
+
+/* ---------- transcript ---------- */
+const GP={S:10,A:9,B:8,C:7,D:6,E:4};
+const rows=COURSES.trim().split('\n').map(l=>{const[s,c,n,cr,g]=l.split('|');return{s:+s,c,n,cr:+cr,g:g.trim()}});
+const sems=[...new Set(rows.map(r=>r.s))];
+const gpa=list=>{let c=0,p=0;for(const r of list)if(r.g in GP){c+=r.cr;p+=r.cr*GP[r.g]}return c?p/c:0};
+const last=sems[sems.length-1];
+document.getElementById('cgpa').textContent=SHOW_GRADES?`${gpa(rows).toFixed(2)} / 10 (through semester ${last})`:'—';
+const tabs=document.getElementById('tabs'),tx=document.getElementById('tx');
+tabs.innerHTML=sems.map(s=>`<button role="tab" id="tab${s}" data-s="${s}" aria-selected="${s===last}">Semester ${s}</button>`).join('');
+function showSem(s){
+  tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.s===s));
+  tx.setAttribute('aria-labelledby','tab'+s);
+  const r=rows.filter(x=>x.s===s),cr=r.reduce((a,x)=>a+x.cr,0);
+  tx.innerHTML=`<div class="sum"><span><b>Semester ${s}</b> · ${r.length} courses · ${cr} credits</span>${SHOW_GRADES?`<span>Semester GPA <b>${gpa(r).toFixed(2)}</b></span>`:''}</div>
+  <table><thead><tr><th class="hide-s">Code</th><th>Course</th><th class="n">Credits</th>${SHOW_GRADES?'<th class="n">Grade</th>':''}</tr></thead><tbody>${r.map(x=>`<tr><td class="code hide-s">${esc(x.c)}</td><td>${esc(x.n)}</td><td class="n">${x.cr}</td>${SHOW_GRADES?`<td class="n"><span class="gr ${esc(x.g)}" title="${x.g==='P'?'Pass':''}">${esc(x.g)}</span></td>`:''}</tr>`).join('')}</tbody></table>`;
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showSem(+b.dataset.s)});
+tabs.addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const i=sems.indexOf(+document.activeElement.dataset.s),n=sems[(i+(e.key==='ArrowRight'?1:sems.length-1))%sems.length];showSem(n);document.getElementById('tab'+n).focus()});
+showSem(last);
+
+/* ---------- live monitor ---------- */
+const SPEED=95, mono=document.getElementById('mono'), out=k=>document.getElementById('v-'+k);
+const st={bpm:72,last:-1,next:.4,rr:60/72,cNext:6,cMid:-99,gutRate:.25,mealEnd:0,gutEv:[],burst:null,light:-99,lightNext:4,sound:false,paused:false};
+let actx=null;
+function beep(){if(!st.sound||!actx)return;const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.setValueAtTime(.08,actx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+.09);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+.1)}
+function onBeat(){beep();mono.classList.add('beat');setTimeout(()=>mono.classList.remove('beat'),120)}
+const gs=(p,a,m,w)=>a*Math.exp(-((p-m)**2)/(2*w*w));
+const SIG={
+ heart(t,live){if(t>=st.next){st.last=st.next;st.rr=60/st.bpm*(1+(Math.random()-.5)*.05);st.next+=st.rr;if(live)onBeat()}
+  const p=t-st.last;return gs(p,.12,.08,.022)+gs(p,-.14,.165,.01)+gs(p,1,.19,.011)+gs(p,-.3,.215,.012)+gs(p,.28,.4,.045)+(Math.random()-.5)*.025},
+ uterus(t){if(t>=st.cNext){st.cMid=t+3;st.cNext=t+18+Math.random()*8}
+  const env=Math.exp(-((t-st.cMid)**2)/(2*1.5*1.5));st.env=env;
+  return env*(Math.sin(6.9*t)*.45+Math.sin(17*t+1)*.25+(Math.random()-.5)*.5)+(Math.random()-.5)*.06},
+ gut(t,live,dt){const rate=t<st.mealEnd?.9:st.gutRate;
+  if(!st.burst&&Math.random()<rate*dt){st.burst={t0:t,d:.08+Math.random()*.3,a:.4+Math.random()*.6,f:18+Math.random()*14};st.gutEv.push(t)}
+  let v=(Math.random()-.5)*.06;const b=st.burst;
+  if(b){const q=t-b.t0;if(q>b.d)st.burst=null;else v+=b.a*Math.exp(-q/(b.d/3))*Math.sin(2*Math.PI*b.f*q)}
+  return v},
+ eye(t){if(t>=st.lightNext){st.light=t;st.lightNext=t+14}
+  const q=t-st.light-.25;let d=5.5+.12*Math.sin(1.9*t);
+  if(q>0)d-=2.1*(1-Math.exp(-q/.2))*Math.exp(-Math.max(0,q-.9)/2.2);st.d=d;return(d-4.5)/1.3}
+};
+const C=[...document.querySelectorAll('.row')].map(el=>({el,k:el.dataset.k,cv:el.querySelector('canvas'),buf:[],x:0,col:getComputedStyle(el.querySelector('b')).color}));
+const ro=new ResizeObserver(()=>{for(const c of C){const r=c.cv.getBoundingClientRect(),dpr=devicePixelRatio||1;c.W=Math.max(50,Math.round(r.width));c.H=r.height;c.cv.width=c.W*dpr;c.cv.height=c.H*dpr;c.ctx=c.cv.getContext('2d');c.ctx.setTransform(dpr,0,0,dpr,0,0);c.buf=new Array(c.W).fill(null);c.x=0}});
+ro.observe(document.querySelector('.mon'));
+let T=0,acc=0;
+function stepAll(dt,live){
+  acc+=dt*SPEED;const n=Math.floor(acc);acc-=n;
+  for(let i=0;i<n;i++){const t=T+(i+1)/SPEED;for(const c of C){if(!c.W)continue;c.buf[c.x]=SIG[c.k](t,live,1/SPEED);c.x=(c.x+1)%c.W}}
+  T+=dt;
+}
+function draw(){for(const c of C){if(!c.ctx)continue;const{ctx,W,H,buf}=c;ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle='#16202a';ctx.lineWidth=1;ctx.beginPath();for(let gx=0;gx<W;gx+=24){ctx.moveTo(gx+.5,0);ctx.lineTo(gx+.5,H)}ctx.stroke();
+  ctx.strokeStyle=c.col;ctx.lineWidth=1.8;ctx.lineJoin='round';ctx.beginPath();let pen=false;
+  for(let i=0;i<W;i++){const gap=(i-c.x+W)%W<14;const v=buf[i];if(v==null||gap){pen=false;continue}const y=H/2-v*H*.42;if(pen)ctx.lineTo(i,y);else{ctx.moveTo(i,y);pen=true}}
+  ctx.stroke();const v=buf[(c.x-1+W)%W];if(v!=null){ctx.fillStyle=c.col;ctx.shadowColor=c.col;ctx.shadowBlur=10;ctx.beginPath();ctx.arc((c.x-1+W)%W,H/2-v*H*.42,2.6,0,7);ctx.fill();ctx.shadowBlur=0}}}
+function readouts(){
+  out('heart').textContent=Math.round(60/st.rr)+' bpm';
+  out('uterus').textContent=st.env>.12?'Contraction '+Math.round(st.env*100)+'%':'Resting';
+  st.gutEv=st.gutEv.filter(e=>e>T-30);out('gut').textContent=Math.round(st.gutEv.length*60/Math.min(30,Math.max(T,5)))+' /min';
+  out('eye').textContent=(st.d||5.5).toFixed(1)+' mm';
+}
+let prev=0,rt=0;
+function frame(now){const dt=Math.min(.05,(now-prev)/1000||0);prev=now;
+  if(!st.paused){stepAll(dt,true);draw();rt+=dt;if(rt>.25){readouts();rt=0}}
+  requestAnimationFrame(frame)}
+if(reduce){setTimeout(()=>{for(let i=0;i<300;i++)stepAll(.02,false);draw();readouts()},50)}
+else requestAnimationFrame(frame);
+
+/* controls */
+document.getElementById('bpm').addEventListener('input',e=>{st.bpm=+e.target.value});
+const caps={
+ heart:'Heart — heart sound anomaly detection, 3D VCG reconstruction, CapScope and the stenosis flow model.',
+ uterus:'Uterus — PreSense, a wearable EHG monitor for early detection of preterm labour.',
+ gut:'Gut — automated bowel-sound detection from abdominal audio (AI in Medicine project).',
+ eye:'Pupil — PupilTrace, measuring the pupillary light reflex from video.'};
+const cap=document.getElementById('cap');
+document.querySelectorAll('.row').forEach(r=>r.addEventListener('click',()=>{
+  C.forEach(c=>c.el.classList.toggle('on',c.el===r));
+  cap.innerHTML=`${esc(caps[r.dataset.k])} <a href="#work" data-ch="${r.dataset.k}">Show these projects ↓</a>`;
+}));
+cap.addEventListener('click',e=>{const a=e.target.closest('a[data-ch]');if(a)setFilter('all',a.dataset.ch)});
+document.querySelector('.ctl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='contract'){st.cMid=T+3.2;st.cNext=T+22;cap.textContent='Uterine contraction: watch the EHG burst build and fade, the pattern PreSense is built to catch early.'}
+  if(a==='meal'){st.mealEnd=T+20;cap.textContent='After a meal, bowel sounds become more frequent for a while.'}
+  if(a==='light'){st.light=T;st.lightNext=T+14;cap.textContent='Pupillary light reflex: after a short delay the pupil constricts, then slowly re-dilates. PupilTrace measures this from video.'}
+  if(a==='sound'){st.sound=!st.sound;b.setAttribute('aria-pressed',st.sound);if(st.sound&&!actx){try{actx=new(window.AudioContext||window.webkitAudioContext)()}catch(err){st.sound=false;b.setAttribute('aria-pressed',false)}}}
+  if(a==='pause'){st.paused=!st.paused;b.setAttribute('aria-pressed',st.paused);b.textContent=st.paused?'Resume':'Pause'}
+});
+}
+</script>
+</body>
+</html>
