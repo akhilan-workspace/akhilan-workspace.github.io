@@ -293,7 +293,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- projects ---------- */
-const I={wave:'<path d="M2 12h4l2-6 4 12 2-6h8"/>',belly:'<circle cx="12" cy="12" r="8"/><path d="M8 12c1-2 3-2 4 0s3 2 4 0"/>',cam:'<rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',chart:'<path d="M3 20h18M6 16l4-5 4 3 5-7"/>',flask:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/>',bot:'<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01"/>',walk:'<circle cx="13" cy="4" r="2"/><path d="M10 21l2-6 3 3v3M9 11l3-3 3 3 3 1"/>'};
+const I={wave:'<path d="M2 12h4l2-6 4 12 2-6h8"/>',belly:'<circle cx="12" cy="12" r="8"/><path d="M8 12c1-2 3-2 4 0s3 2 4 0"/>',cam:'<rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',chart:'<path d="M3 20h18M6 16l4-5 4 3 5-7"/>',flask:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/>',bot:'<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01"/>',walk:'<circle cx="13" cy="4" r="2"/><path d="M10 21l2-6 3 3v3M9 11l3-3 3 3 3 1"/>',cube:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>'};
 const G=[
  {g:'body',t:'Wearables & body signals',d:'Sensing physiological signals and making sense of them.',c:[
   {i:'belly',ch:'uterus',k:'Wearable · Team project',h:'PreSense',p:'A wearable electrohysterography (EHG) monitor concept for early detection of preterm labour. I produced the end-to-end system analysis and the component-level bill of materials.'},
@@ -314,6 +314,8 @@ const G=[
   {i:'chart',k:'Modelling',h:'Epidemic spread modelling',p:'Simulating how infections move through a population.'},
   {i:'bot',k:'Spatial display',h:'Medi-Bot',p:'A 3D virtual nurse on the Sony Spatial Reality Display.'},
   {i:'chart',k:'Optimisation',h:'Suture optimizer',p:'A web app that segments a wound from a photo, models local skin tension and proposes stress-minimising suture placement.'},
+  {i:'cube',k:'Medical imaging · Desktop tool',h:'AnatoVoxel',p:'Turns CT and MRI volumes (DICOM, NIfTI, NRRD) into 3D views and millimetre-accurate meshes for 3D printing, with checks that each mesh is printable.'},
+  {i:'walk',k:'Musculoskeletal modelling · MD5007',h:'Wrist tendon transfer in OpenSim',p:'19 experiments on restoring wrist extension. Moving ECU onto ECRB raised peak extension by 20% and cut peak ulnar deviation by 65%, through leverage rather than muscle force.'},
   {i:'chart',k:'Deep learning',h:'Multi-digit recognition',p:'Reading digit sequences with a CNN + BiLSTM + CTC pipeline.'}]},
  {g:'lab',t:'Hands-on lab builds',d:'Physical models and materials, built at the bench.',c:[
   {i:'flask',k:'Materials',h:'Breath-responsive photonic CNC film',p:'A cellulose-nanocrystal film with glycerol that changes colour with humidity from breath, made from my own lab protocol.'},
