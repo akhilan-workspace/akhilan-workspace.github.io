@@ -66,12 +66,13 @@ nav ul a:hover{color:var(--ink);background:var(--alt)}
 .mon .hd{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#7f8f9c;margin-bottom:4px}
 .live{color:#3fd1c6}.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#3fd1c6;margin-right:6px;animation:bl 1.4s infinite}
 @keyframes bl{50%{opacity:.25}}
-.row{display:grid;grid-template-columns:minmax(0,1fr) 104px;align-items:center;width:100%;background:none;border:0;border-top:1px solid #18212a;padding:4px 0;text-align:left;cursor:pointer;border-radius:0;transition:background .2s}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 112px;align-items:center;width:100%;background:none;border:0;border-top:1px solid #18212a;padding:4px 0;text-align:left;cursor:pointer;border-radius:0;transition:background .2s}
 .row:hover,.row.on{background:#121a22}
 .row canvas{width:100%;height:56px;display:block}
 .rd{text-align:right;font-size:12.5px;line-height:1.25;color:#8ea0ad;padding-right:4px}
 .rd b{display:block;font:600 15px Sora,sans-serif}
-.rd output{display:block;font:600 19px Sora,sans-serif;color:#e9f3f2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rd output{display:block;font:600 19px Sora,sans-serif;color:#e9f3f2;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rd output small{display:block;font:500 11px/1.2 Inter,system-ui,sans-serif;color:#3fd1c6;letter-spacing:.02em}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid #18212a;padding-top:10px;margin-top:4px}
 .ctl button{min-height:36px;padding:0 12px;border-radius:8px;border:1px solid #26313b;background:#111820;color:#d7e4e3;font-size:13.5px;cursor:pointer}
 .ctl button:hover{border-color:#3fd1c6}
@@ -388,7 +389,7 @@ function draw(){for(const c of C){if(!c.ctx)continue;const{ctx,W,H,buf}=c;ctx.cl
   ctx.stroke();const v=buf[(c.x-1+W)%W];if(v!=null){ctx.fillStyle=c.col;ctx.shadowColor=c.col;ctx.shadowBlur=10;ctx.beginPath();ctx.arc((c.x-1+W)%W,H/2-v*H*.42,2.6,0,7);ctx.fill();ctx.shadowBlur=0}}}
 function readouts(){
   out('heart').textContent=Math.round(60/st.rr)+' bpm';
-  out('uterus').textContent=st.env>.12?'Contraction '+Math.round(st.env*100)+'%':'Resting';
+  out('uterus').innerHTML=st.env>.12?Math.round(st.env*100)+'%<small>contraction</small>':'Resting';
   st.gutEv=st.gutEv.filter(e=>e>T-30);out('gut').textContent=Math.round(st.gutEv.length*60/Math.min(30,Math.max(T,5)))+' /min';
   out('eye').textContent=(st.d||5.5).toFixed(1)+' mm';
 }
