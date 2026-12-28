@@ -58,6 +58,9 @@ nav ul a:hover{color:var(--ink);background:var(--alt)}
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .hero h1{font-size:clamp(40px,6vw,64px);letter-spacing:-.02em}
+.hero h1{transform-origin:left center;will-change:transform}
+.hero h1.beat{animation:lubdub .6s ease-out}
+@keyframes lubdub{0%{transform:scale(1);text-shadow:none}12%{transform:scale(1.06);text-shadow:0 0 22px rgba(255,90,103,.55)}26%{transform:scale(1)}38%{transform:scale(1.035);text-shadow:0 0 14px rgba(255,90,103,.35)}60%,100%{transform:scale(1);text-shadow:none}}
 .hero .tag{font-size:clamp(17px,1.6vw,20px);color:var(--mute);margin:18px 0 26px;max-width:46ch}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
 .pill{font-size:14px;padding:6px 12px;border-radius:999px;background:var(--alt);border:1px solid var(--line)}
@@ -364,7 +367,8 @@ const SPEED=95, mono=document.getElementById('mono'), out=k=>document.getElement
 const st={bpm:72,last:-1,next:.4,rr:60/72,cNext:6,cMid:-99,gutRate:.25,mealEnd:0,gutEv:[],burst:null,light:-99,lightNext:4,sound:false,paused:false};
 let actx=null;
 function beep(){if(!st.sound||!actx)return;const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.setValueAtTime(.08,actx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+.09);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+.1)}
-function onBeat(){beep();mono.classList.add('beat');setTimeout(()=>mono.classList.remove('beat'),120)}
+const nameEl=document.querySelector('.hero h1');
+function onBeat(){beep();mono.classList.add('beat');setTimeout(()=>mono.classList.remove('beat'),120);nameEl.classList.remove('beat');void nameEl.offsetWidth;nameEl.style.animationDuration=Math.min(.6,st.rr*.8)+'s';nameEl.classList.add('beat')}
 const gs=(p,a,m,w)=>a*Math.exp(-((p-m)**2)/(2*w*w));
 const SIG={
  heart(t,live){if(t>=st.next){st.last=st.next;st.rr=60/st.bpm*(1+(Math.random()-.5)*.05);st.next+=st.rr;if(live)onBeat()}
